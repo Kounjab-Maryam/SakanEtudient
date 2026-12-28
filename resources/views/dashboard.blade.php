@@ -22,9 +22,10 @@
 
         $actions = match ($user->role) {
             'owner' => [
-                ['route' => 'listings.create',      'icon' => 'plus',   'title' => 'Publier une annonce',    'text' => 'Ajoutez photos, prix et localisation de votre logement.'],
-                ['route' => 'owner.listings.index', 'icon' => 'list',   'title' => 'Mes annonces',           'text' => 'Modifiez, supprimez et suivez le statut de vos annonces.'],
-                ['route' => 'conversations.index',  'icon' => 'chat',   'title' => 'Messages',               'text' => 'Répondez aux demandes des étudiants.'],
+                // C'était 'listings.create', c'est maintenant 'owner.listings.create'
+                ['route' => 'owner.listings.create', 'icon' => 'plus',   'title' => 'Publier une annonce',    'text' => 'Ajoutez photos, prix et localisation de votre logement.'],
+                ['route' => 'owner.listings.index',  'icon' => 'list',   'title' => 'Mes annonces',           'text' => 'Modifiez, supprimez et suivez le statut de vos annonces.'],
+                ['route' => 'conversations.index',   'icon' => 'chat',   'title' => 'Messages',               'text' => 'Répondez aux demandes des étudiants.'],
             ],
             'admin' => [
                 ['route' => 'admin.listings.index', 'icon' => 'check',  'title' => 'Valider les annonces',   'text' => 'Approuvez ou refusez les annonces en attente.'],

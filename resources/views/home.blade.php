@@ -100,6 +100,9 @@
             <p class="search-hint">Astuce : choisissez votre établissement pour voir les logements les plus proches.</p>
         </div>
 
+        {{-- ===== DERNIÈRES ANNONCES ===== --}}
+        @include('partials.home-listings')
+
         {{-- ===== AVANTAGES ===== --}}
         <section id="avantages">
             <div class="container">

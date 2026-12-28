@@ -11,6 +11,29 @@
 
     <div class="split" style="margin-top:1.25rem">
         <section class="panel">
+
+            {{-- AJOUT DE LA GALERIE PHOTO --}}
+            @if(isset($images) && $images->count() > 0)
+                <div class="listing-gallery" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 10px;">
+                    {{-- Image principale en grand --}}
+                    <img src="{{ asset('storage/' . $images->first()->image_path) }}" alt="{{ $listing->title }}" style="width: 100%; max-height: 450px; object-fit: cover; border-radius: 12px;">
+
+                    {{-- Miniatures pour les autres images (s'il y en a) --}}
+                    @if($images->count() > 1)
+                        <div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px;">
+                            @foreach($images->skip(1) as $img)
+                                <img src="{{ asset('storage/' . $img->image_path) }}" alt="Photo" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer;">
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @else
+                <div style="width: 100%; height: 300px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 1.5rem; color: #64748b;">
+                    Aucune photo disponible pour cette annonce.
+                </div>
+            @endif
+            {{-- FIN DE LA GALERIE --}}
+
             <span class="tag tag-soft">{{ ucfirst($listing->type) }}</span>
             <h1 class="detail-title">{{ $listing->title }}</h1>
             <p class="muted">{{ $listing->address ?: $listing->neighborhood . ', ' . $listing->city }}</p>
@@ -34,6 +57,9 @@
                 <h2 class="panel-title" style="margin-top:2rem">Description</h2>
                 <p>{{ $listing->description }}</p>
             @endif
+
+            {{-- AVIS DES ÉTUDIANTS --}}
+            @include('partials.reviews-section', ['listingId' => $listing->id])
         </section>
 
         <aside class="panel">
@@ -71,23 +97,9 @@
 
             @auth
                 @if ((int) auth()->id() !== (int) $listing->user_id)
-                    <h3 class="sub-title" style="margin-top:1.75rem">Demander une visite</h3>
-                    <form method="POST" action="{{ route('requests.store') }}" class="form-grid" style="margin-top:.75rem">
-                        @csrf
-                        <input type="hidden" name="listing_id" value="{{ $listing->id }}">
-
-                        <label class="field field-full">Date souhaitée
-                            <input type="date" name="proposed_date" min="{{ now()->toDateString() }}" value="{{ old('proposed_date') }}" required>
-                            @error('proposed_date') <span class="error">{{ $message }}</span> @enderror
-                        </label>
-
-                        <label class="field field-full">Message (facultatif)
-                            <textarea name="message" maxlength="500">{{ old('message') }}</textarea>
-                            @error('message') <span class="error">{{ $message }}</span> @enderror
-                        </label>
-
-                        <button type="submit" class="btn field-full">Envoyer la demande</button>
-                    </form>
+                    @if (auth()->user()->role === 'student')
+                        @include('partials.appointment-form', ['listingId' => $listing->id, 'listingLabel' => $listing->title, 'embedded' => true])
+                    @endif
                 @endif
             @endauth
 

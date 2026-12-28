@@ -12,9 +12,15 @@ class ListingController extends Controller
     {
         $query = DB::table('listings')
             ->leftJoin('establishments', 'establishments.id', '=', 'listings.establishment_id')
+            // 1. Ajout de la jointure pour récupérer l'image principale
+            ->leftJoin('listing_images', function($join) {
+                $join->on('listings.id', '=', 'listing_images.listing_id')
+                     ->where('listing_images.is_primary', '=', true);
+            })
             ->where('listings.status', 'approved')
             ->where('listings.is_available', true)
-            ->select('listings.*', 'establishments.name as establishment_name');
+            // 2. Ajout de l'image dans la sélection
+            ->select('listings.*', 'establishments.name as establishment_name', 'listing_images.image_path as primary_image');
 
         $query->when($request->filled('establishment'), fn ($q) =>
             $q->where('listings.establishment_id', (int) $request->establishment));
@@ -83,6 +89,9 @@ class ListingController extends Controller
 
         abort_if(! $listing, 404);
 
+        // 3. Récupérer toutes les images pour la page détail
+        $images = DB::table('listing_images')->where('listing_id', $id)->get();
+
         $isFavorite = $request->user()
             ? DB::table('favorites')->where('user_id', $request->user()->id)->where('listing_id', $id)->exists()
             : false;
@@ -98,12 +107,6 @@ class ListingController extends Controller
             $whatsapp = 'https://wa.me/' . $digits . '?text=' . rawurlencode($text);
         }
 
-        return view('listings.show', compact('listing', 'isFavorite', 'whatsapp'));
+        return view('listings.show', compact('listing', 'images', 'isFavorite', 'whatsapp'));
     }
 }
-
-/* Routes à avoir dans routes/web.php (ajoute la 2e ligne) :
-
-Route::get('/logements', [ListingController::class, 'index'])->name('listings.index');
-Route::get('/logements/{id}', [ListingController::class, 'show'])->whereNumber('id')->name('listings.show');
-*/
