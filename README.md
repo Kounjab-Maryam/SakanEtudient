@@ -1,58 +1,168 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏠 SakanEtudient
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Présentation du projet
 
-## About Laravel
+**SakanEtudient** est une application web dédiée à la gestion du logement étudiant. Elle a pour objectif de faciliter la recherche de logements et la gestion des informations relatives aux étudiants et aux hébergements.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+L'application permet de centraliser les informations liées aux étudiants et aux logements dans une plateforme web afin de simplifier et d'améliorer la gestion du logement étudiant.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Objectifs du projet
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Faciliter la recherche de logements pour les étudiants.
+- Centraliser les informations relatives aux étudiants.
+- Assurer une meilleure gestion des hébergements.
+- Simplifier le suivi des informations liées aux logements.
+- Proposer une interface web accessible et facile à utiliser.
 
-## Learning Laravel
+## 3. Technologies utilisées
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend :** PHP et Laravel.
+- **Frontend :** HTML, CSS, JavaScript et Blade.
+- **Base de données :** MySQL.
+- **Gestion des dépendances :** Composer et NPM.
+- **Gestion de versions :** Git et GitHub.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 4. Fonctionnalités de l'application
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+L'application SakanEtudient permet de faciliter la gestion du logement étudiant.
 
-## Agentic Development
+Les fonctionnalités principales comprennent :
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- La recherche de logements étudiants.
+- La gestion des informations des étudiants.
+- La gestion des hébergements.
+- La centralisation des informations relatives aux logements.
+
+## 5. Prérequis
+
+Pour installer et exécuter le projet, les outils suivants sont nécessaires :
+
+- PHP (version compatible avec Laravel).
+- Composer.
+- MySQL.
+- Node.js et NPM.
+- Git.
+
+## 6. Installation du projet
+
+### Étape 1 : Cloner le projet
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/Kounjab-Maryam/
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Étape 2 : Accéder au dossier du projet
 
-## Contributing
+```bash
+cd SakanEtudient
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Étape 3 : Installer les dépendances PHP
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Étape 4 : Installer les dépendances JavaScript
 
-## Security Vulnerabilities
+```bash
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Étape 5 : Configurer le fichier d'environnement
 
-## License
+Créer une copie du fichier `.env.example` :
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cp .env.example .env
+```
+
+### Étape 6 : Générer la clé de l'application
+
+```bash
+php artisan key:generate
+```
+
+### Étape 7 : Configurer la base de données MySQL
+
+Créer une base de données MySQL nommée `sakanetudiant`, puis configurer les informations de connexion dans le fichier `.env` :
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sakanetudiant
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+**Remarque :** Adapter les paramètres selon la configuration de votre serveur MySQL.
+
+### Étape 8 : Préparer la base de données
+
+Si les migrations Laravel sont disponibles :
+
+```bash
+php artisan migrate
+```
+
+Si le projet contient des seeders :
+
+```bash
+php artisan db:seed
+```
+
+Si la base de données est fournie sous forme de fichier SQL, importer ce fichier dans MySQL ou phpMyAdmin.
+
+### Étape 9 : Compiler les ressources frontend
+
+```bash
+npm run build
+```
+
+### Étape 10 : Démarrer l'application
+
+```bash
+php artisan serve
+```
+
+L'application sera accessible à l'adresse suivante :
+
+http://127.0.0.1:8000
+
+## 7. Structure du projet
+
+Le projet utilise l'architecture MVC (Modèle-Vue-Contrôleur) proposée par Laravel.
+
+- `app/` : contient la logique métier, les modèles et les contrôleurs.
+- `routes/` : contient les routes de l'application.
+- `resources/views/` : contient les interfaces utilisateur Blade.
+- `public/` : contient les ressources publiques.
+- `database/` : contient les migrations, les seeders et les factories.
+- `config/` : contient les fichiers de configuration.
+- `storage/` : contient les fichiers générés par l'application.
+
+## 8. Base de données
+
+Le projet utilise **MySQL** pour stocker et gérer les informations relatives aux étudiants et aux logements.
+
+Le script SQL de création et d'initialisation de la base de données doit être disponible dans le dépôt afin de faciliter la mise en place du projet.
+
+## 9. État du projet
+
+Le projet **SakanEtudient** est terminé. L'application web a été développée avec Laravel et utilise MySQL pour la gestion et le stockage des données.
+
+Les fonctionnalités prévues dans le cadre du projet ont été réalisées.
+
+## 10. Auteur
+
+- **Nom et prénom :** Kounjab Maryam
+- **Établissement :** École Supérieure de Technologie de Sidi Bennour (ESTSB).
+- **Module :** Développement Web PHP.
+- **Projet :** SakanEtudient.
+
+## 11. Sécurité
+
+- Le fichier `.env` contenant les informations confidentielles ne doit pas être partagé.
+- Le fichier `.env.example` doit être fourni avec des valeurs fictives.
+- Les identifiants de connexion et les clés secrètes doivent rester confidentiels.
